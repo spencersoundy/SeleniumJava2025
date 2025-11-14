@@ -1,5 +1,6 @@
 package Pages;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -15,6 +16,8 @@ public class RegistrationPage {
 
     @FindBy(id = "signup-toggle")
     WebElement signUpToggle_id;
+    @FindBy(id = "login-toggle")
+    WebElement logInToggle_id;
     @FindBy(id = "register-firstName")
     WebElement firstName_id;
     @FindBy(id = "register-lastName")
@@ -36,23 +39,36 @@ public class RegistrationPage {
     }
 
     public void enterFirstName(String firstName) {
-        new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(firstName_id));
+        //new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(firstName_id));
+        firstName_id.clear();
         firstName_id.sendKeys(firstName);
     }
     public void enterLastName(String lastName) {
+        lastName_id.clear();
         lastName_id.sendKeys(lastName);
     }
     public void enterRegisterEmail(String email) {
+        registerEmail_id.clear();
         registerEmail_id.sendKeys(email);
     }
     public void enterRegisterPassword(String password) {
+        registerPassword_id.clear();
         registerPassword_id.sendKeys(password);
     }
     public void enterConfirmPassword(String password) {
+        confirmPassword_id.clear();
         confirmPassword_id.sendKeys(password);
     }
     public void clickRegisterSubmit() {
         registerSubmit_id.click();
+    }
+    public void clickLogInToggle(){
+        logInToggle_id.click();
+    }
+
+    public void acceptAlertR(){
+        Alert alert = driver.switchTo().alert();
+        alert.accept();
     }
 
 

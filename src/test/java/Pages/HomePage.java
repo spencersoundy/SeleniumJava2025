@@ -19,6 +19,9 @@ public class HomePage {
     @FindBy(id = "nav-btn-practice")
     WebElement LearningMaterial_id;
 
+    @FindBy(id = "nav-btn-overview")
+    WebElement homeButton_id;
+
     public HomePage(WebDriver driver){
         this.driver=driver;
     }
@@ -31,6 +34,10 @@ public class HomePage {
     public void clickLearningMaterial(){
         LearningMaterial_id.click();
 
+    }
+
+    public void clickHomeButton(){
+        homeButton_id.click();
     }
 
 }

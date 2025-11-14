@@ -1,5 +1,6 @@
 package Pages;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,21 +22,31 @@ public class LoginPage {
     @FindBy(id = "login-submit")
     WebElement loginSubmit_id;
 
+
+
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
 
     public void enterLoginEmail(String email) {
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(loginEmail_id));
+        loginEmail_id.clear();
         loginEmail_id.sendKeys(email);
     }
 
     public void enterPasswordId(String password) {
+        loginPassword_id.clear();
         loginPassword_id.sendKeys(password);
     }
 
     public void clickLogin() {
         loginSubmit_id.click();
     }
+
+    public void acceptAlert(){
+        Alert alert = driver.switchTo().alert();
+        alert.accept();
+    }
+
 }
 

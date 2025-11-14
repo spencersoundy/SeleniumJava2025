@@ -66,7 +66,7 @@ public class NdosiTests extends Base{
 
     @Test(dependsOnMethods = "selectDeviceTypeTest")
     public void selectDeviceBrandTest() throws InterruptedException {
-        webAutomationAdvancePage.selectTabletBrand("Samsung");
+        webAutomationAdvancePage.selectBrand("Samsung");
         Thread.sleep(4000);
     }
 
@@ -101,14 +101,14 @@ public class NdosiTests extends Base{
     }
 
     @Test(dependsOnMethods = "clickNextButton")
-    public void selectShippingOption() throws InterruptedException {
-        webAutomationAdvancePage.selectShippingOption();
+    public void selectShippingOptionExpress() throws InterruptedException {
+        webAutomationAdvancePage.selectShippingOptionExpress();
         Thread.sleep(2000);
     }
 
-    @Test(dependsOnMethods = "selectShippingOption")
+    @Test(dependsOnMethods = "selectShippingOptionExpress")
     public void selectWarrantyOption() throws InterruptedException {
-        webAutomationAdvancePage.selectWarrantyOption();
+        webAutomationAdvancePage.selectWarrantyOptionOneYear();
         Thread.sleep(2000);
     }
 
@@ -187,13 +187,13 @@ public class NdosiTests extends Base{
     @Test(dependsOnMethods = "clickCloseInvoiceHistoryButton")
     public void verifyPracticeHeadingIsDisplayedTest() throws InterruptedException {
         webAutomationAdvancePage.verifyPracticeHeadingIsDisplayed();
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("window.scrollTo(0,0);");
         Thread.sleep(2000);
     }
 
     @Test(dependsOnMethods = "verifyPracticeHeadingIsDisplayedTest")
     public void clickLogoutButtonTest() throws InterruptedException {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollTo(0,0);");
         webAutomationAdvancePage.clickLogOutButton();
         Thread.sleep(2000);
     }

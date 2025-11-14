@@ -39,10 +39,20 @@ public class WebAutomationAdvancePage {
     WebElement nextButton_id;
 
     @FindBy(id = "shipping-option-express")
-    WebElement shippingOption_id;
+    WebElement shippingOptionExpress_id;
+
+    @FindBy(id = "shipping-option-standard")
+    WebElement shippingOptionStandard_id;
+
+    @FindBy(id = "warranty-option-none")
+    WebElement warrantyOptionNone_id;
 
     @FindBy(id = "warranty-option-1yr")
-    WebElement warrantyOption_id;
+    WebElement warrantyOptionOneYear_id;
+
+    @FindBy(id = "warranty-option-2yr")
+    WebElement warrantyOptionTwoYear_id;
+
 
     @FindBy(id = "discount-code")
     WebElement discountCode_id;
@@ -86,6 +96,12 @@ public class WebAutomationAdvancePage {
     @FindBy(id = "practice-heading")
     WebElement practiceHeading_id;
 
+    @FindBy(xpath = "/html/body/div/div/main/section/div[3]/div/div[2]/div[3]/div[2]")
+    WebElement itemCartRemoveButton_id;
+
+    @FindBy(id = "inventory-back-btn")
+    WebElement inventoryBackButton_id;
+
     public WebAutomationAdvancePage(WebDriver driver){
         this.driver=driver;
     }
@@ -98,7 +114,7 @@ public class WebAutomationAdvancePage {
         deviceTypeDropDown_id.sendKeys(deviceType);
     }
 
-    public void selectTabletBrand(String deviceBrand){
+    public void selectBrand(String deviceBrand){
         tabletBrand_id.sendKeys(deviceBrand);
     }
 
@@ -125,15 +141,27 @@ public class WebAutomationAdvancePage {
     }
 
 
-    public void selectShippingOption() {
-        shippingOption_id.click();
+    public void selectShippingOptionStandard() {
+        shippingOptionStandard_id.click();
     }
 
-    public void selectWarrantyOption() {
-        warrantyOption_id.click();
+    public void selectShippingOptionExpress() {
+        shippingOptionExpress_id.click();
+    }
+
+    public void selectWarrantyOptionNone() {
+        warrantyOptionNone_id.click();
+    }
+
+    public void selectWarrantyOptionOneYear() {
+        warrantyOptionOneYear_id.click();
+    }
+    public void selectWarrantyOptionTwoYear() {
+        warrantyOptionTwoYear_id.click();
     }
 
     public void enterDiscountCode(String discountCode) {
+        discountCode_id.clear();
         discountCode_id.sendKeys(discountCode);
     }
 
@@ -192,5 +220,14 @@ public class WebAutomationAdvancePage {
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(practiceHeading_id));
         practiceHeading_id.isDisplayed();
     }
+
+    public void clickItemRemoveButton() {
+        itemCartRemoveButton_id.click();
+    }
+
+    public void clickInventoryBackButton() {
+        inventoryBackButton_id.click();
+    }
+
 
 }
