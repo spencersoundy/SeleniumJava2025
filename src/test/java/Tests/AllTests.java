@@ -1,5 +1,6 @@
 package Tests;
 
+import org.apache.poi.ss.formula.functions.T;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.Test;
 
@@ -229,20 +230,170 @@ public class AllTests extends Base {
     public void formulaCheckTest() throws InterruptedException {
         webAutomationAdvancePage.clickInventoryBackButton();
         webAutomationAdvancePage.selectDeviceType("phone");
+        Thread.sleep(2000);
         webAutomationAdvancePage.selectBrand("samsung");
+        Thread.sleep(2000);
         webAutomationAdvancePage.selectStorage("128gb");
+        Thread.sleep(2000);
         webAutomationAdvancePage.selectColor("gold");
+        Thread.sleep(2000);
         webAutomationAdvancePage.enterQuantity("2");
+        Thread.sleep(2000);
         webAutomationAdvancePage.deliveryAddress("789 Different St, Villageville");
+        Thread.sleep(2000);
         webAutomationAdvancePage.clickNextButton();
         webAutomationAdvancePage.selectShippingOptionExpress();
+        Thread.sleep(2000);
         webAutomationAdvancePage.selectWarrantyOptionOneYear();
+        Thread.sleep(2000);
         webAutomationAdvancePage.enterDiscountCode("SAVE10");
         webAutomationAdvancePage.clickApplyDiscountButton();
         Thread.sleep(4000);
     }
 
     //Discount codes
+    @Test(dependsOnMethods = "formulaCheckTest")
+    public void tenPercentDiscountTest() throws InterruptedException {
+        webAutomationAdvancePage.enterDiscountCode("SAVE10");
+        webAutomationAdvancePage.clickApplyDiscountButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "tenPercentDiscountTest")
+    public void twentyPercentDiscountTest() throws InterruptedException {
+        webAutomationAdvancePage.enterDiscountCode("SAVE20");
+        webAutomationAdvancePage.clickApplyDiscountButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "twentyPercentDiscountTest")
+    public void invalidDiscountCodeTest() throws InterruptedException {
+        webAutomationAdvancePage.enterDiscountCode("INVALIDCODE");
+        webAutomationAdvancePage.clickApplyDiscountButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "invalidDiscountCodeTest")
+    public void emptyDiscountCodeTest() throws InterruptedException {
+        webAutomationAdvancePage.enterDiscountCode(" ");
+        webAutomationAdvancePage.clickApplyDiscountButton();
+        Thread.sleep(4000);
+    }
+
+    //Add To Cart
+    @Test(dependsOnMethods = "emptyDiscountCodeTest")
+    public void addToCartTest() throws InterruptedException {
+        webAutomationAdvancePage.clickInventoryBackButton();
+        webAutomationAdvancePage.selectDeviceType("phone");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectBrand("samsung");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectStorage("128gb");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectColor("gold");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.enterQuantity("2");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.deliveryAddress("789 Different St, Villageville");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickNextButton();
+        webAutomationAdvancePage.selectShippingOptionExpress();
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectWarrantyOptionOneYear();
+        Thread.sleep(2000);
+        webAutomationAdvancePage.enterDiscountCode("SAVE10");
+        webAutomationAdvancePage.clickApplyDiscountButton();
+        Thread.sleep(4000);
+        webAutomationAdvancePage.clickAddToCartButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "addToCartTest")
+    public void addToCartAnotherDeviceTest() throws InterruptedException {
+        webAutomationAdvancePage.selectDeviceType("tablet");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectBrand("apple");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectStorage("64gb");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectColor("blue");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.enterQuantity("1");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.deliveryAddress("321 Side St, Boroughville");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickNextButton();
+        webAutomationAdvancePage.selectShippingOptionStandard();
+        Thread.sleep(2000);
+        webAutomationAdvancePage.selectWarrantyOptionTwoYear();
+        Thread.sleep(4000);
+        webAutomationAdvancePage.clickAddToCartButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "addToCartAnotherDeviceTest")
+    public void removeOneItemFromCartTest() throws InterruptedException {
+        webAutomationAdvancePage.clickItemRemoveButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "removeOneItemFromCartTest")
+    public void removeAnotherItemFromCartTest() throws InterruptedException {
+        webAutomationAdvancePage.clickItemRemoveButton();
+        Thread.sleep(4000);
+    }
+    //Cart Preview Panel
+    @Test(dependsOnMethods = "removeAnotherItemFromCartTest")
+    public void cartPreviewPanelTest() throws InterruptedException {
+        addToCartAnotherDeviceTest();
+        Thread.sleep(4000);
+    }
+
+//    Review Cart Order Flow
+    @Test(dependsOnMethods = "cartPreviewPanelTest")
+    public void reviewCartOrderTest() throws InterruptedException {
+        webAutomationAdvancePage.clickReviewCartButton();
+        Thread.sleep(2000);
+    }
+
+    @Test(dependsOnMethods = "reviewCartOrderTest")
+    public void clickCancelOnReviewCartTest() throws InterruptedException {
+        webAutomationAdvancePage.clickCancelOnReviewCartButton();
+        Thread.sleep(2000);
+    }
+    @Test(dependsOnMethods = "clickCancelOnReviewCartTest")
+    public void clickPlaceOrderButtonTest() throws InterruptedException {
+        webAutomationAdvancePage.clickReviewCartButton();
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickConfirmCartButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "clickPlaceOrderButtonTest")
+    public void cartSuccessToastTest() throws InterruptedException {
+        webAutomationAdvancePage.verifyPurchaseSuccessToastIsDisplayed();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "cartSuccessToastTest")
+    public void clickViewInvoiceButtonTest() throws InterruptedException {
+        webAutomationAdvancePage.clickViewInvoiceButton();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "clickViewInvoiceButtonTest")
+    public void verifyInvoiceHistoryPanelTest() throws InterruptedException {
+        webAutomationAdvancePage.verifyInvoiceHistoryPanelIsDisplayed();
+        Thread.sleep(4000);
+    }
+
+    @Test(dependsOnMethods = "verifyInvoiceHistoryPanelTest")
+    public void clickViewInvoiceTest() throws InterruptedException {
+        webAutomationAdvancePage.clickGetViewInvoiceButton();
+        Thread.sleep(4000);
+    }
+    @Test(dependsOnMethods = "clickViewInvoiceTest")
+
 
 
 

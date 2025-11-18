@@ -96,11 +96,15 @@ public class WebAutomationAdvancePage {
     @FindBy(id = "practice-heading")
     WebElement practiceHeading_id;
 
-    @FindBy(xpath = "/html/body/div/div/main/section/div[3]/div/div[2]/div[3]/div[2]")
+    @FindBy(xpath = "/html/body/div/div/main/section/div[3]/div/div[2]/div[2]/div[1]/button")
+//            /html/body/div/div/main/section/div[3]/div/div[2]/div[2]/div[1]/button
     WebElement itemCartRemoveButton_id;
 
     @FindBy(id = "inventory-back-btn")
     WebElement inventoryBackButton_id;
+
+    @FindBy(id = "/html/body/div/div/main/section/div[3]/div/div[2]/div[1]/div/button[2]")
+    WebElement clickCancelOnReviewCartButton_id;
 
     public WebAutomationAdvancePage(WebDriver driver){
         this.driver=driver;
@@ -227,6 +231,10 @@ public class WebAutomationAdvancePage {
 
     public void clickInventoryBackButton() {
         inventoryBackButton_id.click();
+    }
+
+    public void clickCancelOnReviewCartButton() {
+        clickCancelOnReviewCartButton_id.click();
     }
 
 
