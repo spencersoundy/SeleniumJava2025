@@ -49,6 +49,7 @@ public class AllTests extends Base {
         verifySuccessfulLogin();
         Thread.sleep(2000);
         homePage.clickHomeButton();
+        Thread.sleep(2000);
         homePage.clickLearningMaterial();
         Thread.sleep(2000);
         verifySuccessfulLogin();
@@ -62,70 +63,71 @@ public class AllTests extends Base {
 //    }
 
     //Registration
-//    @Test(dependsOnMethods = "verifyForcedLogOut")
-//        public void passwordMismatchTest() throws InterruptedException {
-//        registrationPage.clickSignUp();
-//        registrationPage.enterFirstName("Nkosazana");
-//        registrationPage.enterLastName("Nkosi");
-//        registrationPage.enterRegisterEmail("nkosi@test.co.za");
-//        registrationPage.enterRegisterPassword("12345678");
-//        registrationPage.enterConfirmPassword("87654321");
-//        Thread.sleep(2000);
-//        registrationPage.clickRegisterSubmit();
-//        Thread.sleep(2000);
-//        registrationPage.acceptAlertR();
-//        Thread.sleep(2000);
-//        registrationPage.clickLogInToggle();
-//
-//    }
-//
-//    @Test(dependsOnMethods = "passwordMismatchTest")
-//    public void invalidEmailTest() throws InterruptedException {
-//        registrationPage.clickSignUp();
-//        registrationPage.enterFirstName("Nkosazana");
-//        registrationPage.enterLastName("Nkosi");
-//        registrationPage.enterRegisterEmail("invalidemail");
-//        registrationPage.enterRegisterPassword("12345678");
-//        registrationPage.enterConfirmPassword("12345678");
-//        Thread.sleep(2000);
-//        registrationPage.clickRegisterSubmit();
-//        Thread.sleep(2000);
-//        registrationPage.acceptAlertR();
-//        Thread.sleep(2000);
-//    }
-//
-//    @Test(dependsOnMethods = "invalidEmailTest")
-//    public void invalidPasswordLengthTest() throws InterruptedException {
-//        //registrationPage.clickSignUp();
-//        registrationPage.enterFirstName("Nkosazana");
-//        registrationPage.enterLastName("Nkosi");
-//        registrationPage.enterRegisterEmail("nkosi@test.co.za");
-//        registrationPage.enterRegisterPassword("123");
-//        registrationPage.enterConfirmPassword("123");
-//        Thread.sleep(2000);
-//        registrationPage.clickRegisterSubmit();
-//        Thread.sleep(2000);
-//        registrationPage.acceptAlertR();
-//        Thread.sleep(2000);
-//    }
-//
-//    @Test(dependsOnMethods = "invalidPasswordLengthTest")
-//    public void successfulRegistrationTest() throws InterruptedException {
-//        //registrationPage.clickSignUp();
-//        registrationPage.enterFirstName("Nkosazana");
-//        registrationPage.enterLastName("Nkosissssss");
-//        registrationPage.enterRegisterEmail("nkosiqwesssssss@test.co.za");
-//        registrationPage.enterRegisterPassword("12345678");
-//        registrationPage.enterConfirmPassword("12345678");
-//        Thread.sleep(2000);
-//        registrationPage.clickRegisterSubmit();
-//        Thread.sleep(2000);
-//        registrationPage.acceptAlertR();
-//        Thread.sleep(2000);
-//    }
+    @Test(dependsOnMethods = "verifyForcedLogOut")
+        public void passwordMismatchTest() throws InterruptedException {
+        registrationPage.clickSignUp();
+        registrationPage.enterFirstName("Nkosazana");
+        registrationPage.enterLastName("Nkosi");
+        registrationPage.enterRegisterEmail("nkosi@test.co.za");
+        registrationPage.enterRegisterPassword("12345678");
+        registrationPage.enterConfirmPassword("87654321");
+        Thread.sleep(2000);
+        registrationPage.clickRegisterSubmit();
+        Thread.sleep(2000);
+        registrationPage.acceptAlertR();
+        Thread.sleep(2000);
+        registrationPage.clickLogInToggle();
+
+    }
+
+    @Test(dependsOnMethods = "passwordMismatchTest")
+    public void invalidEmailTest() throws InterruptedException {
+        registrationPage.clickSignUp();
+        registrationPage.enterFirstName("Nkosazana");
+        registrationPage.enterLastName("Nkosi");
+        registrationPage.enterRegisterEmail("invalidemail");
+        registrationPage.enterRegisterPassword("12345678");
+        registrationPage.enterConfirmPassword("12345678");
+        Thread.sleep(2000);
+        registrationPage.clickRegisterSubmit();
+        Thread.sleep(2000);
+        registrationPage.acceptAlertR();
+        Thread.sleep(2000);
+    }
+
+    @Test(dependsOnMethods = "invalidEmailTest")
+    public void invalidPasswordLengthTest() throws InterruptedException {
+        //registrationPage.clickSignUp();
+        registrationPage.enterFirstName("Nkosazana");
+        registrationPage.enterLastName("Nkosi");
+        registrationPage.enterRegisterEmail("nkosi@test.co.za");
+        registrationPage.enterRegisterPassword("123");
+        registrationPage.enterConfirmPassword("123");
+        Thread.sleep(2000);
+        registrationPage.clickRegisterSubmit();
+        Thread.sleep(2000);
+        registrationPage.acceptAlertR();
+        Thread.sleep(2000);
+    }
+
+    @Test(dependsOnMethods = "invalidPasswordLengthTest")
+    public void successfulRegistrationTest() throws InterruptedException {
+        //registrationPage.clickSignUp();
+        registrationPage.enterFirstName("Gavin");
+        registrationPage.enterLastName("Soundy");
+        registrationPage.enterRegisterEmail("gsoundy@test.co.za");
+        registrationPage.enterRegisterPassword("12345678");
+        registrationPage.enterConfirmPassword("12345678");
+        Thread.sleep(2000);
+        registrationPage.clickRegisterSubmit();
+        Thread.sleep(2000);
+        registrationPage.acceptAlertR();
+        Thread.sleep(2000);
+    }
 
     //Step 1 validation
-    @Test(dependsOnMethods = "verifyForcedLogOut")
+    @Test(dependsOnMethods = "successfulRegistrationTest")
+    //@Test(dependsOnMethods = "verifyForcedLogOut")
     public void selectDeviceTypeTest() throws InterruptedException {
         loginPage.enterLoginEmail("soundytest@gmail.com");
         loginPage.enterPasswordId("12345678");
@@ -149,18 +151,12 @@ public class AllTests extends Base {
     }
 
     @Test(dependsOnMethods = "selectStorageTest")
-        public void enterMoreThanOneQuantityTest() throws InterruptedException {
-        webAutomationAdvancePage.enterQuantity("2");
+        public void enterLessThanOneQuantityTest() throws InterruptedException {
+        webAutomationAdvancePage.enterQuantity("0");
         Thread.sleep(2000);
     }
 
-    @Test(dependsOnMethods = "enterMoreThanOneQuantityTest")
-    public void enterLessThanElevenQuantityTest() throws InterruptedException {
-        webAutomationAdvancePage.enterQuantity("1");
-        Thread.sleep(2000);
-    }
-
-    @Test(dependsOnMethods = "enterLessThanElevenQuantityTest")
+    @Test(dependsOnMethods = "enterLessThanOneQuantityTest")
     public void enterDeliveryAddressTest() throws InterruptedException {
         webAutomationAdvancePage.deliveryAddress("123 Main St, Cityville");
         Thread.sleep(2000);
@@ -170,12 +166,26 @@ public class AllTests extends Base {
     public void clickNextButtonTest() throws InterruptedException {
         webAutomationAdvancePage.clickNextButton();
         Thread.sleep(2000);
-        webAutomationAdvancePage.clickInventoryBackButton();
+    }
 
+    @Test(dependsOnMethods = "clickNextButtonTest")
+    public void enterMoreThanElevenQuantityTest() throws InterruptedException {
+        webAutomationAdvancePage.enterQuantity("11");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickNextButton();
+    }
+
+    @Test(dependsOnMethods = "enterMoreThanElevenQuantityTest")
+    public void enterValidQuantityTest() throws InterruptedException {
+        webAutomationAdvancePage.enterQuantity("5");
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickNextButton();
+        Thread.sleep(2000);
+        webAutomationAdvancePage.clickInventoryBackButton();
     }
 
     //Panel Pricing
-    @Test(dependsOnMethods = "clickNextButtonTest")
+    @Test(dependsOnMethods = "enterValidQuantityTest")
     public void addFirstDeviceTest() throws InterruptedException {
         webAutomationAdvancePage.selectDeviceType("Phone");
         webAutomationAdvancePage.selectBrand("Apple");
